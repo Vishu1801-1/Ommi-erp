@@ -1,0 +1,50 @@
+databases:
+  - name: ommi-new-erp-db
+    databaseName: aegis
+    user: aegis
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: ommi-new-erp
+    runtime: docker
+    plan: standard
+    healthCheckPath: /readyz
+    autoDeploy: true
+    disk:
+      name: ommi-uploads
+      mountPath: /app/uploads
+      sizeGB: 10
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "5000"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ommi-new-erp-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: FIELD_ENCRYPTION_KEY
+        sync: false
+      - key: AI_INTEGRATIONS_OPENAI_API_KEY
+        sync: false
+      - key: AI_INTEGRATIONS_OPENAI_BASE_URL
+        sync: false
+      - key: GST_VERIFY_API_KEY
+        sync: false
+      - key: SURFACE_FINISHING_BASE_URL
+        sync: false
+      - key: PACKING_BASE_URL
+        sync: false
+      - key: FORGING_BASE_URL
+        sync: false
+      - key: HEAT_TREATMENT_BASE_URL
+        sync: false
+      - key: SHOTBLASTING_BASE_URL
+        sync: false
+      - key: PRODUCT_MARKING_BASE_URL
+        sync: false

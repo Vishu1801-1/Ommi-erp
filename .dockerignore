@@ -1,0 +1,9 @@
+node_modules
+dist
+uploads
+.git
+.DS_Store
+npm-debug.log*
+project-source-code.zip
+*.tar.gz
+*.log

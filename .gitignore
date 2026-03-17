@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+.config/
+.local/
+uploads/
+attached_assets/ommi_data/
+attached_assets/current_erp/
+attached_assets/ommi_tally/
